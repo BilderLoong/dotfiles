@@ -1,6 +1,14 @@
 # 本文件的工作目录是在用户根目录，本目录携带是因为如果放外面就会更新的时候覆盖你的修改，因此我只能藏起来。
 # 如果没有按初始化说明进行初始化那么你需要手动复制本文件到上层目录，请知悉。
 patch:
+  translator/enable_user_dict: true
+
+  # English word search: * matches any length; ? matches one character.
+  # Uppercase V remains the calculator prefix. Use lowercase v for word searches.
+  engine/processors/@before 0: lua_processor@*english_wildcard*processor
+  engine/translators/@before 0: lua_translator@*english_wildcard*translator
+  recognizer/patterns/english_wildcard: '^[A-UW-Za-z][A-Za-z]*[*?][A-Za-z*?]*$'
+
   speller/algebra:
     __patch:
       #- wanxiang_algebra:/模糊音_nl

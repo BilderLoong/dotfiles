@@ -1,0 +1,6 @@
+patch:
+  # Keep Shift for capitals and shortcuts, not language switching.
+  ascii_composer/switch_key/Shift_L: noop
+  ascii_composer/switch_key/Shift_R: noop
+  # macOS handles Caps Lock input-source switching; Rime must not also switch modes.
+  ascii_composer/switch_key/Caps_Lock: noop
